@@ -12,6 +12,7 @@ import rateLimit from 'express-rate-limit';
 import * as yaml from 'js-yaml';
 import knex from 'knex';
 import { generateSecret, generateURI, verifySync } from 'otplib';
+import { mysqlConnectionOptions } from './db-connection.cjs';
 
 const app = express();
 const AUTH_COOKIE_NAME = 'auth_token';
@@ -1041,11 +1042,7 @@ const DATABASE_POOL_QUEUE_LIMIT = (() => {
 })();
 
 const pool = mysql.createPool({
-  host: process.env.DATABASE_HOST,
-  port: parseInt(process.env.DATABASE_PORT || '3306', 10),
-  database: process.env.DATABASE_NAME,
-  user: process.env.DATABASE_USER,
-  password: DATABASE_PASSWORD,
+  ...mysqlConnectionOptions(process.env, { password: DATABASE_PASSWORD }),
   waitForConnections: true,
   connectionLimit: DATABASE_POOL_SIZE,
   queueLimit: DATABASE_POOL_QUEUE_LIMIT, // Max queued connection requests

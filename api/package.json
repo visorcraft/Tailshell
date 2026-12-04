@@ -18,12 +18,12 @@
     "js-yaml": "^5.5.0",
     "jsonwebtoken": "^9.0.2",
     "knex": "^3.3.0",
-    "mysql2": "^3.24.6",
+    "mysql2": "^3.26.0",
     "otplib": "^13.6.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0"
+    "eslint": "^10.16.0"
   },
   "overrides": {
     "keyv": "4.5.4",

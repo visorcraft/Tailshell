@@ -58,6 +58,14 @@ Admins can enable MFA from the Admin → System panel. Once enabled, admin login
 IP/username throttles are enforced in-memory. If `TAILSHELL_TURNSTILE_SITE_KEY` + `TAILSHELL_TURNSTILE_SECRET_KEY` are configured,
 login will require a Turnstile captcha after repeated failures.
 
+## MySQL client authentication
+
+The default Compose stack runs MySQL 8 on the internal bridge network without TLS. MySQL 8 authenticates with `caching_sha2_password`, which needs the server RSA public key on the first full handshake. mysql2 fetches that key over a plaintext connection only when public key retrieval is explicitly allowed, because an attacker on the path could substitute the key and recover the password.
+
+The API allows that retrieval only when TLS is not configured, so `docker compose up` works with no extra settings. To use TLS, set `DATABASE_SSL=true`. If the server certificate is not signed by a public CA, also set `DATABASE_SSL_CA` to a PEM file visible inside the API container. With TLS enabled the client verifies the server (`rejectUnauthorized`) and does not allow plaintext public key retrieval, including when `DATABASE_ALLOW_PUBLIC_KEY_RETRIEVAL=true`.
+
+Set `DATABASE_ALLOW_PUBLIC_KEY_RETRIEVAL=false` only for a non-TLS connection that does not need the full handshake (for example an account already cached by the server, or a deployment that pins the key another way).
+
 ## TLS / HSTS
 
 - Localhost remains HTTP-only (`http://localhost:8081`); cookies must not be `Secure` for this to work.
