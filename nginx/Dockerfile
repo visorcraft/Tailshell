@@ -25,7 +25,7 @@ RUN npm run build && \
 # Official image sets ENV NGINX_VERSION. The runtime stage and the brotli
 # module build both derive from this stage, so the modules are compiled
 # against the same nginx Dependabot updates via the tag below.
-FROM nginx:1.31.10-alpine AS nginx-base
+FROM nginx:1.31.11-alpine AS nginx-base
 
 FROM nginx-base AS brotli-build
 
